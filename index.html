@@ -30,6 +30,9 @@
         <label class="field-label" for="emergency-number">Your local emergency number</label>
         <div class="phone-row"><input id="emergency-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter number for your area" aria-describedby="call-note"><a class="call-btn" id="call-link" href="tel:" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Call now</a></div>
         <p class="fineprint" id="call-note"><strong>Check the number for your location.</strong> Numbers differ by country and region. This page does not contact dispatchers.</p>
+        <label class="field-label" for="contact-number">Emergency contact number</label>
+        <div class="phone-row"><input id="contact-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter a trusted contact's number" aria-describedby="contact-note"><a class="call-btn" id="contact-call-link" href="tel:" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 3a14 14 0 0 1-6-6l3-2-2-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Call contact</a></div>
+        <p class="fineprint" id="contact-note">Phone call only: opens your device's phone dialer. No WhatsApp call link is used.</p>
         <button class="location" id="location-button" type="button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>Get my location to share</button>
         <p class="location-result" id="location-result" role="status" aria-live="polite"></p>
       </section>
@@ -51,9 +54,14 @@
     const callLink=document.getElementById('call-link');
     numberInput.addEventListener('input',()=>{const digits=numberInput.value.trim().replace(/[^\d+]/g,'');callLink.href=digits?'tel:'+digits:'tel:';callLink.setAttribute('aria-disabled',digits?'false':'true');});
     callLink.addEventListener('click',event=>{if(callLink.getAttribute('aria-disabled')==='true'){event.preventDefault();numberInput.focus();numberInput.setCustomValidity('Enter your local emergency number first.');numberInput.reportValidity();}else{numberInput.setCustomValidity('');}});
+    const contactInput=document.getElementById('contact-number');
+    const contactCallLink=document.getElementById('contact-call-link');
+    contactInput.addEventListener('input',()=>{const digits=contactInput.value.trim().replace(/[^\d+]/g,'');contactCallLink.href=digits?'tel:'+digits:'tel:';contactCallLink.setAttribute('aria-disabled',digits?'false':'true');});
+    contactCallLink.addEventListener('click',event=>{if(contactCallLink.getAttribute('aria-disabled')==='true'){event.preventDefault();contactInput.focus();contactInput.setCustomValidity('Enter your contact number first.');contactInput.reportValidity();}else{contactInput.setCustomValidity('');}});
     const locationButton=document.getElementById('location-button');
     const locationResult=document.getElementById('location-result');
     locationButton.addEventListener('click',()=>{if(!navigator.geolocation){locationResult.textContent='Location is not available in this browser. Share your address or nearby landmark with responders.';return;}locationResult.textContent='Requesting your location…';navigator.geolocation.getCurrentPosition(async position=>{const text=`My location: https://maps.google.com/?q=${position.coords.latitude},${position.coords.longitude}`;try{await navigator.clipboard.writeText(text);locationResult.textContent='Location link copied. Share it with emergency responders or someone you trust.';}catch{locationResult.textContent=text;}},()=>{locationResult.textContent='Location access was unavailable. Share your address or a nearby landmark with responders.';},{enableHighAccuracy:true,timeout:10000,maximumAge:30000});});
   </script>
 </body>
 </html>
+
